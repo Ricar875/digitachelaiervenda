@@ -1,0 +1,1256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHEVALIER CARD - Agência de IA e Marketing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ===== RESET ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #fff;
+            overflow-x: hidden;
+        }
+
+        /* ===== SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4af37;
+            border-radius: 10px;
+        }
+
+        /* ===== NAVBAR FIXA ===== */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            background: rgba(10, 10, 10, 0.97);
+            border-bottom: 1px solid #d4af37;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 999;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s;
+        }
+
+        nav.scrolled {
+            padding: 12px 60px;
+            background: rgba(0, 0, 0, 0.98);
+        }
+
+        .logo-nav {
+            font-size: 24px;
+            font-weight: 900;
+            color: #d4af37;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .logo-nav span {
+            color: #fff;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d4af37;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        nav ul li a:hover {
+            color: #d4af37;
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 28px;
+            color: #d4af37;
+            cursor: pointer;
+        }
+
+        /* ===== ANIMAÇÕES ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            }
+            50% {
+                box-shadow: 0 0 60px rgba(212, 175, 55, 0.6);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            }
+        }
+
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .animate-on-scroll.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== SEÇÃO HOME ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 120px 20px 80px;
+            background: radial-gradient(circle at 30% 30%, #1a1a1a, #000 80%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05), transparent 70%);
+            animation: glow 4s ease-in-out infinite;
+        }
+
+        .hero .logo-grande {
+            width: 200px;
+            height: 200px;
+            border: 4px solid #d4af37;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-size: 36px;
+            font-weight: 900;
+            color: #d4af37;
+            background: rgba(17, 17, 17, 0.9);
+            box-shadow: 0 0 80px rgba(212, 175, 55, 0.2);
+            margin-bottom: 30px;
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .hero .logo-grande small {
+            font-size: 12px;
+            color: #fff;
+            letter-spacing: 3px;
+            margin-top: 5px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 300;
+            color: #fff;
+            position: relative;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 strong {
+            color: #d4af37;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: #aaa;
+            margin-top: 20px;
+            max-width: 650px;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero .btn-cta {
+            margin-top: 35px;
+            padding: 16px 50px;
+            background: #d4af37;
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+            animation: fadeInUp 1.4s ease-out;
+        }
+
+        .hero .btn-cta:hover {
+            background: #fff;
+            transform: scale(1.08);
+            box-shadow: 0 0 40px rgba(212, 175, 55, 0.4);
+        }
+
+        .hero .scroll-indicator {
+            margin-top: 60px;
+            color: #666;
+            font-size: 14px;
+            animation: fadeInUp 1.6s ease-out;
+        }
+
+        .hero .scroll-indicator i {
+            display: block;
+            font-size: 24px;
+            color: #d4af37;
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== SEÇÕES ===== */
+        .section {
+            padding: 90px 60px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-titulo {
+            font-size: 42px;
+            color: #d4af37;
+            margin-bottom: 15px;
+            border-left: 6px solid #d4af37;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .section-sub {
+            color: #aaa;
+            font-size: 18px;
+            margin-bottom: 50px;
+            padding-left: 31px;
+        }
+
+        .section.dark {
+            background: #0f0f0f;
+            border-top: 1px solid #1a1a1a;
+            border-bottom: 1px solid #1a1a1a;
+            max-width: 100%;
+            padding: 90px 60px;
+        }
+
+        .section.dark .section-titulo {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section.dark .section-sub {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section.dark .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* ===== SOBRE ===== */
+        .sobre-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .sobre-grid .texto h3 {
+            color: #d4af37;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .sobre-grid .texto p {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 17px;
+            margin-bottom: 15px;
+        }
+
+        .sobre-grid .diferenciais {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .sobre-grid .diferenciais .item {
+            background: #1a1a1a;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .sobre-grid .diferenciais .item:hover {
+            border-color: #d4af37;
+            transform: translateY(-5px);
+        }
+
+        .sobre-grid .diferenciais .item i {
+            font-size: 36px;
+            color: #d4af37;
+            margin-bottom: 10px;
+        }
+
+        .sobre-grid .diferenciais .item h4 {
+            font-size: 16px;
+        }
+
+        /* ===== SERVIÇOS (PORTFÓLIO) ===== */
+        .servicos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .servico-card {
+            background: #1a1a1a;
+            padding: 35px 25px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            transition: 0.4s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .servico-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d4af37;
+            transform: translateX(-100%);
+            transition: 0.4s;
+        }
+
+        .servico-card:hover::before {
+            transform: translateX(0);
+        }
+
+        .servico-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .servico-card i {
+            font-size: 48px;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+
+        .servico-card h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .servico-card p {
+            color: #bbb;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        /* ===== BLOG ===== */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .blog-card {
+            background: #1a1a1a;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #2a2a2a;
+            transition: 0.4s;
+        }
+
+        .blog-card:hover {
+            border-color: #d4af37;
+            transform: translateY(-8px);
+        }
+
+        .blog-card .blog-img {
+            height: 200px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+            color: #d4af37;
+        }
+
+        .blog-card .blog-conteudo {
+            padding: 25px;
+        }
+
+        .blog-card .blog-conteudo .tag {
+            color: #d4af37;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .blog-card .blog-conteudo h3 {
+            font-size: 20px;
+            margin: 10px 0;
+        }
+
+        .blog-card .blog-conteudo p {
+            color: #aaa;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .blog-card .blog-conteudo .leia-mais {
+            display: inline-block;
+            margin-top: 15px;
+            color: #d4af37;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .blog-card .blog-conteudo .leia-mais:hover {
+            color: #fff;
+            transform: translateX(5px);
+        }
+
+        /* ===== OPINIÕES ===== */
+        .opinioes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .opiniao-card {
+            background: #1a1a1a;
+            padding: 30px;
+            border-radius: 16px;
+            border-left: 6px solid #d4af37;
+            transition: 0.3s;
+        }
+
+        .opiniao-card:hover {
+            transform: translateX(8px);
+            border-left-width: 10px;
+        }
+
+        .opiniao-card .estrelas {
+            color: #d4af37;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .opiniao-card p {
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .opiniao-card .cliente {
+            margin-top: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .opiniao-card .cliente span {
+            color: #666;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        /* ===== CONTATO ===== */
+        .contato-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .contato-info {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .contato-info .item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: #1a1a1a;
+            padding: 20px 25px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+        }
+
+        .contato-info .item:hover {
+            border-color: #d4af37;
+            transform: translateX(5px);
+        }
+
+        .contato-info .item i {
+            font-size: 28px;
+            color: #d4af37;
+            width: 50px;
+        }
+
+        .contato-info .item a,
+        .contato-info .item span {
+            color: #fff;
+            text-decoration: none;
+            font-size: 16px;
+        }
+
+        .contato-info .item a:hover {
+            color: #d4af37;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .form-contato {
+            background: #1a1a1a;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid #2a2a2a;
+        }
+
+        .form-contato h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #d4af37;
+        }
+
+        .form-contato .grupo {
+            margin-bottom: 20px;
+        }
+
+        .form-contato label {
+            display: block;
+            margin-bottom: 8px;
+            color: #aaa;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .form-contato input,
+        .form-contato textarea,
+        .form-contato select {
+            width: 100%;
+            padding: 14px 18px;
+            background: #0a0a0a;
+            border: 1px solid #2a2a2a;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        .form-contato input:focus,
+        .form-contato textarea:focus,
+        .form-contato select:focus {
+            outline: none;
+            border-color: #d4af37;
+            box-shadow: 0 0 20px rgba(212, 175, 55, 0.1);
+        }
+
+        .form-contato textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-contato .btn-enviar {
+            padding: 16px 40px;
+            background: #d4af37;
+            color: #000;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+            width: 100%;
+        }
+
+        .form-contato .btn-enviar:hover {
+            background: #fff;
+            transform: scale(1.02);
+        }
+
+        .form-contato .btn-enviar:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .form-status {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            display: none;
+        }
+
+        .form-status.sucesso {
+            display: block;
+            background: #1a3a1a;
+            color: #4caf50;
+            border: 1px solid #4caf50;
+        }
+
+        .form-status.erro {
+            display: block;
+            background: #3a1a1a;
+            color: #f44336;
+            border: 1px solid #f44336;
+        }
+
+        /* ===== BOTÃO FLUTUANTE WHATSAPP ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25d366;
+            color: #fff;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            text-decoration: none;
+            box-shadow: 0 4px 30px rgba(37, 211, 102, 0.4);
+            z-index: 1000;
+            transition: 0.3s;
+            animation: pulse 2s infinite;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 50px rgba(37, 211, 102, 0.6);
+        }
+
+        /* ===== RODAPÉ ===== */
+        footer {
+            background: #050505;
+            padding: 50px 60px 30px;
+            border-top: 1px solid #1a1a1a;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-grid h4 {
+            color: #d4af37;
+            font-size: 18px;
+            margin-bottom: 15px;
+        }
+
+        .footer-grid p,
+        .footer-grid a {
+            color: #888;
+            font-size: 14px;
+            line-height: 2;
+            text-decoration: none;
+            display: block;
+        }
+
+        .footer-grid a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #1a1a1a;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .footer-bottom strong {
+            color: #d4af37;
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width: 992px) {
+            .sobre-grid {
+                grid-template-columns: 1fr;
+            }
+            .contato-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 15px 20px;
+            }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                background: #0a0a0a;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                padding: 20px;
+                gap: 15px;
+                border-bottom: 1px solid #d4af37;
+            }
+
+            nav ul.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero .logo-grande {
+                width: 150px;
+                height: 150px;
+                font-size: 28px;
+            }
+
+            .section {
+                padding: 60px 20px;
+            }
+
+            .section.dark {
+                padding: 60px 20px;
+            }
+
+            .section-titulo {
+                font-size: 30px;
+                padding-left: 15px;
+            }
+
+            .section-sub {
+                padding-left: 21px;
+                font-size: 16px;
+            }
+
+            .sobre-grid .diferenciais {
+                grid-template-columns: 1fr;
+            }
+
+            .form-contato {
+                padding: 25px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .whatsapp-float {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+                bottom: 20px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav id="navbar">
+        <div class="logo-nav">CHEVALIER <span>CARD</span></div>
+        <div class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+        <ul id="nav-menu">
+            <li><a href="#home">Início</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#blog">Blog</a></li>
+            <li><a href="#opinioes">Opiniões</a></li>
+            <li><a href="#contato">Contato</a></li>
+        </ul>
+    </nav>
+
+    <!-- ===== HOME ===== -->
+    <section class="hero" id="home">
+        <div class="logo-grande">
+            C • C
+            <small>Agência IA</small>
+        </div>
+        <h1>Transforme seu negócio com <strong>Inteligência Artificial</strong></h1>
+        <p>Marketing digital, automação, sites e cardápios inteligentes para cafeterias, restaurantes e comércios.</p>
+        <a href="#contato" class="btn-cta">🚀 Comece agora</a>
+        <div class="scroll-indicator">
+            <span>Role para explorar</span>
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- ===== SOBRE ===== -->
+    <section class="section" id="sobre">
+        <h2 class="section-titulo animate-on-scroll">🏆 Sobre a CHEVALIER CARD</h2>
+        <p class="section-sub animate-on-scroll">Inteligência Artificial aplicada ao marketing digital</p>
+        <div class="sobre-grid">
+            <div class="texto animate-on-scroll">
+                <h3>Agência especialista em soluções digitais</h3>
+                <p>
+                    A <strong>CHEVALIER CARD</strong> é uma agência de marketing digital e inteligência artificial
+                    focada em transformar pequenos e médios negócios em máquinas de vendas.
+                </p>
+                <p>
+                    Combinamos tecnologia de ponta com estratégias criativas para oferecer
+                    <strong>sites, cardápios digitais, automação de marketing, tráfego pago</strong>
+                    e muito mais.
+                </p>
+                <p>
+                    Nosso propósito é democratizar o acesso à inteligência artificial e ao
+                    marketing digital de alto nível para cafeterias, restaurantes e comércios.
+                </p>
+            </div>
+            <div class="diferenciais animate-on-scroll">
+                <div class="item">
+                    <i class="fas fa-robot"></i>
+                    <h4>IA Aplicada</h4>
+                    <p style="color:#888;font-size:13px;">Automação inteligente para seus processos</p>
+                </div>
+                <div class="item">
+                    <i class="fas fa-rocket"></i>
+                    <h4>Resultados Rápidos</h4>
+                    <p style="color:#888;font-size:13px;">Estratégias que geram vendas em dias</p>
+                </div>
+                <div class="item">
+                    <i class="fas fa-headset"></i>
+                    <h4>Suporte 24/7</h4>
+                    <p style="color:#888;font-size:13px;">Atendimento humano e personalizado</p>
+                </div>
+                <div class="item">
+                    <i class="fas fa-chart-simple"></i>
+                    <h4>Data-Driven</h4>
+                    <p style="color:#888;font-size:13px;">Decisões baseadas em dados reais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVIÇOS ===== -->
+    <section class="section dark" id="servicos">
+        <h2 class="section-titulo animate-on-scroll">⚡ Nossos Serviços</h2>
+        <p class="section-sub animate-on-scroll">Soluções completas para alavancar suas vendas</p>
+        <div class="container">
+            <div class="servicos-grid">
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-crown"></i>
+                    <h3>Site Profissional</h3>
+                    <p>Design exclusivo com foco em conversão e experiência do usuário.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-qrcode"></i>
+                    <h3>Cardápio Digital QR Code</h3>
+                    <p>Atualize em tempo real, sem custo extra. Clientes pedem pelo celular.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-shopping-cart"></i>
+                    <h3>Pedidos Online + Delivery</h3>
+                    <p>Integrado com iFood, WhatsApp e sistemas de entrega.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-instagram"></i>
+                    <h3>Gestão de Redes Sociais</h3>
+                    <p>Conteúdo estratégico para Instagram, Facebook e TikTok.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Tráfego Pago e Automação</h3>
+                    <p>Campanhas escaláveis com IA. Resultados mensuráveis.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-store"></i>
+                    <h3>Loja Digital + Landing Page</h3>
+                    <p>Venda 24/7 com alta performance e design persuasivo.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-credit-card"></i>
+                    <h3>Programa de Fidelidade</h3>
+                    <p>Fidelize clientes com sistema de pontos e recompensas.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-map-pin"></i>
+                    <h3>Google Maps + Avaliações</h3>
+                    <p>Otimização local e gestão de reputação online.</p>
+                </div>
+                <div class="servico-card animate-on-scroll">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Painel Administrativo</h3>
+                    <p>Controle total do seu negócio em um só lugar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BLOG ===== -->
+    <section class="section" id="blog">
+        <h2 class="section-titulo animate-on-scroll">📝 Blog</h2>
+        <p class="section-sub animate-on-scroll">Dicas e tendências sobre marketing digital e IA</p>
+        <div class="blog-grid">
+            <div class="blog-card animate-on-scroll">
+                <div class="blog-img">☕</div>
+                <div class="blog-conteudo">
+                    <span class="tag">Marketing</span>
+                    <h3>Como aumentar as vendas da sua cafeteria com IA</h3>
+                    <p>Descubra como a inteligência artificial pode revolucionar seu negócio e atrair mais clientes.</p>
+                    <a href="#" class="leia-mais">Leia mais →</a>
+                </div>
+            </div>
+            <div class="blog-card animate-on-scroll">
+                <div class="blog-img">📱</div>
+                <div class="blog-conteudo">
+                    <span class="tag">Tecnologia</span>
+                    <h3>Cardápio digital: o futuro dos restaurantes</h3>
+                    <p>Por que substituir o cardápio físico por um digital interativo e atualizado.</p>
+                    <a href="#" class="leia-mais">Leia mais →</a>
+                </div>
+            </div>
+            <div class="blog-card animate-on-scroll">
+                <div class="blog-img">🚀</div>
+                <div class="blog-conteudo">
+                    <span class="tag">Estratégia</span>
+                    <h3>Tráfego pago para pequenos negócios em 2026</h3>
+                    <p>Guia prático para começar a anunciar com orçamento reduzido e alto retorno.</p>
+                    <a href="#" class="leia-mais">Leia mais →</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== OPINIÕES ===== -->
+    <section class="section dark" id="opinioes">
+        <h2 class="section-titulo animate-on-scroll">⭐ Opiniões dos Clientes</h2>
+        <p class="section-sub animate-on-scroll">Feedbacks reais de quem já transformou seu negócio</p>
+        <div class="container">
+            <div class="opinioes-grid">
+                <div class="opiniao-card animate-on-scroll">
+                    <div class="estrelas">★★★★★</div>
+                    <p>"A CHEVALIER CARD revolucionou minha cafeteria. O cardápio digital aumentou meus pedidos em 40%!"</p>
+                    <div class="cliente">Ana Paula <span>— Café Especial</span></div>
+                </div>
+                <div class="opiniao-card animate-on-scroll">
+                    <div class="estrelas">★★★★★</div>
+                    <p>"Excelente atendimento e entrega rápida. O site deles é lindo e muito funcional. Super recomendo."</p>
+                    <div class="cliente">Carlos Mendes <span>— Restaurante do Porto</span></div>
+                </div>
+                <div class="opiniao-card animate-on-scroll">
+                    <div class="estrelas">★★★★★</div>
+                    <p>"A gestão de tráfego trouxe clientes novos todos os dias. Minha loja digital decolou!"</p>
+                    <div class="cliente">Juliana Rossi <span>— Doces & Cia</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTATO ===== -->
+    <section class="section" id="contato">
+        <h2 class="section-titulo animate-on-scroll">📞 Contato</h2>
+        <p class="section-sub animate-on-scroll">Fale conosco e leve sua empresa para o próximo nível</p>
+        <div class="contato-wrapper">
+            <div class="contato-info animate-on-scroll">
+                <div class="item">
+                    <i class="fab fa-whatsapp"></i>
+                    <a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a>
+                </div>
+                <div class="item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:contato@chevaliercard.com">contato@chevaliercard.com</a>
+                </div>
+                <div class="item">
+                    <i class="fab fa-instagram"></i>
+                    <a href="#">@chevaliercard</a>
+                </div>
+                <div class="item">
+                    <i class="fab fa-facebook"></i>
+                    <a href="#">/chevaliercard</a>
+                </div>
+                <div class="item">
+                    <i class="fas fa-clock"></i>
+                    <span>Seg–Sex: 9h–18h | Sáb: 9h–13h</span>
+                </div>
+                <div class="item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>São Paulo - SP</span>
+                </div>
+            </div>
+
+            <!-- ===== FORMULÁRIO ===== -->
+            <div class="form-contato animate-on-scroll">
+                <h3>Envie uma mensagem</h3>
+                <form id="form-contato">
+                    <div class="grupo">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" placeholder="Seu nome" required>
+                    </div>
+                    <div class="grupo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" placeholder="seu@email.com" required>
+                    </div>
+                    <div class="grupo">
+                        <label for="telefone">Telefone</label>
+                        <input type="tel" id="telefone" placeholder="(11) 99999-9999">
+                    </div>
+                    <div class="grupo">
+                        <label for="assunto">Assunto</label>
+                        <select id="assunto">
+                            <option value="">Selecione...</option>
+                            <option value="site">Site Profissional</option>
+                            <option value="cardapio">Cardápio Digital</option>
+                            <option value="trafico">Tráfego Pago</option>
+                            <option value="redes">Gestão de Redes</option>
+                            <option value="outro">Outro</option>
+                        </select>
+                    </div>
+                    <div class="grupo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" placeholder="Conte-nos sobre seu projeto..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar" id="btn-enviar">
+                        <i class="fas fa-paper-plane"></i> Enviar mensagem
+                    </button>
+                    <div class="form-status" id="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== RODAPÉ ===== -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>CHEVALIER CARD</h4>
+                <p>Agência de Inteligência Artificial e Marketing Digital.</p>
+                <p>Especialistas em sites, cardápios digitais, automação e tráfego para cafeterias, restaurantes e comércios.</p>
+            </div>
+            <div>
+                <h4>Links Rápidos</h4>
+                <a href="#home">Início</a>
+                <a href="#sobre">Sobre</a>
+                <a href="#servicos">Serviços</a>
+                <a href="#blog">Blog</a>
+                <a href="#opinioes">Opiniões</a>
+                <a href="#contato">Contato</a>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <a href="https://wa.me/5511999999999"><i class="fab fa-whatsapp"></i> (11) 99999-9999</a>
+                <a href="mailto:contato@chevaliercard.com"><i class="fas fa-envelope"></i> contato@chevaliercard.com</a>
+                <a href="#"><i class="fab fa-instagram"></i> @chevaliercard</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 <strong>CHEVALIER CARD</strong> — Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- ===== BOTÃO WHATSAPP FLUTUANTE ===== -->
+    <a href="https://wa.me/5511999999999" class="whatsapp-float" target="_blank" title="Fale conosco pelo WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- ===== SCRIPTS ===== -->
+    <script>
+        // ===== MENU MOBILE =====
+        function toggleMenu() {
+            document.getElementById('nav-menu').classList.toggle('active');
+        }
+
+        // Fechar menu ao clicar em um link
+        document.querySelectorAll('#nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('nav-menu').classList.remove('active');
+            });
+        });
+
+        // ===== NAVBAR SCROLL =====
+        window.addEventListener('scroll', function() {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // ===== ANIMAÇÃO ON SCROLL =====
+        const animateElements = document.querySelectorAll('.animate-on-scroll');
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('show');
+                }
+            });
+        }, {
+            threshold: 0.15,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animateElements.forEach((el) => observer.observe(el));
+
+        // ===== FORMULÁRIO DE CONTATO (com EmailJS) =====
+        // IMPORTANTE: Substitua pelos seus dados do EmailJS
+        // Cadastre-se em https://www.emailjs.com/ e pegue suas credenciais
+
+        document.getElementById('form-contato').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const btn = document.getElementById('btn-enviar');
+            const status = document.getElementById('form-status');
+
+            // Pegar dados
+            const nome = document.getElementById('nome').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const assunto = document.getElementById('assunto').value;
+            const mensagem = document.getElementById('mensagem').value.trim();
+
+            // Validação simples
+            if (!nome || !email || !mensagem) {
+                status.className = 'form-status erro';
+                status.textContent = '⚠️ Preencha todos os campos obrigatórios.';
+                return;
+            }
+
+            // Simular envio (substitua pelo EmailJS)
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+
+            // SIMULAÇÃO DE ENVIO (remova isso e coloque o código do EmailJS)
+            setTimeout(() => {
+                status.className = 'form-status sucesso';
+                status.textContent = '✅ Mensagem enviada com sucesso! Entraremos em contato em breve.';
+                btn.disabled = false;
+                btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensagem';
+                document.getElementById('form-contato').reset();
+
+                // Limpar status após 5 segundos
+                setTimeout(() => {
+                    status.className = 'form-status';
+                    status.textContent = '';
+                }, 5000);
+            }, 2000);
+
+            /* 
+            // ===== CÓDIGO REAL COM EMAILJS =====
+            // (Descomente e configure com suas credenciais)
+
+            emailjs.sendForm('service_id', 'template_id', this)
+                .then(() => {
+                    status.className = 'form-status sucesso';
+                    status.textContent = '✅ Mensagem enviada com sucesso! Entraremos em contato em breve.';
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensagem';
+                    document.getElementById('form-contato').reset();
+                    setTimeout(() => {
+                        status.className = 'form-status';
+                        status.textContent = '';
+                    }, 5000);
+                }, (erro) => {
+                    status.className = 'form-status erro';
+                    status.textContent = '❌ Erro ao enviar. Tente novamente ou fale conosco pelo WhatsApp.';
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-paper-plane"></i> Enviar mensagem';
+                });
+            */
+        });
+
+        // ===== CLOSE MENU ON ESC =====
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('nav-menu').classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
